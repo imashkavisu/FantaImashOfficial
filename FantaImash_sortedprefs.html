@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <title>Selettore Formazioni Imash – Fantacalcio Serie A 2025/2026</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>:root { --bg:#ecfdf5; --card:#ffffff; --text:#0f172a; --muted:#64748b; --ring:#e2e8f0; --accent:#059669; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif; color:var(--text); background:linear-gradient(to bottom,#ecfdf5,#d1fae5); }
+    .container { max-width:1200px; margin:24px auto; padding:0 16px; }
+    h1 { margin:0 0 4px; font-size:28px; }
+    .muted { color:var(--muted); font-size:14px; }
+    .row { display:grid; grid-template-columns:1fr; gap:16px; }
+    @media (min-width:1100px){ .row { grid-template-columns:2fr 1fr; } }
+    .card { background:var(--card); border:1px solid var(--ring); border-radius:14px; padding:16px; box-shadow:0 1px 4px rgba(0,0,0,.04); }
+    .select { position:relative; display:inline-block; }
+    select { appearance:none; border:1px solid var(--ring); border-radius:12px; padding:10px 36px 10px 12px; font-weight:600; background:#fff; }
+    .chev { position:absolute; right:10px; top:50%; transform:translateY(-50%); color:#64748b; }
+    .tabs { display:flex; gap:8px; flex-wrap:wrap; }
+    .tab { border:1px solid var(--ring); background:#fff; border-radius:10px; padding:8px 12px; font-weight:700; cursor:pointer; }
+    .tab.active { background:var(--accent); color:#fff; border-color:#047857; }
+
+    .field { position:relative; width:100%; padding-top:62.5%; border-radius:14px; overflow:hidden; border:1px solid rgba(16,185,129,.15); box-shadow:inset 0 0 0 1px rgba(16,185,129,.1); 
+      /* Grass + moving lights */
+      background-image:
+        linear-gradient(120deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 35%, rgba(255,255,255,0.18) 70%),
+        repeating-linear-gradient(to bottom,#25a244 0,#25a244 24px,#2dc653 24px,#2dc653 48px);
+      background-size: 220% 100%, 100% 100%;
+      background-repeat: no-repeat, repeat;
+      background-position: -220% 0, center;
+      animation: field-light-pan 7s linear infinite;
+     }
+    .field .line { position:absolute; inset:12px; border:4px solid rgba(255,255,255,.8); border-radius:12px; }
+    .field .circle { position:absolute; left:50%; top:50%; width:160px; height:160px; transform:translate(-50%,-50%); border:4px solid rgba(255,255,255,.8); border-radius:50%; }
+    .field .dot { position:absolute; left:50%; top:50%; width:8px; height:8px; transform:translate(-50%,-50%); background:rgba(255,255,255,.9); border-radius:50%; }
+    .field .area-top,.field .area-bot { position:absolute; left:50%; width:256px; height:128px; transform:translateX(-50%); border:4px solid rgba(255,255,255,.8); }
+    .field .area-top{ top:12px; } .field .area-bot{ bottom:12px; }
+
+    .player { position:absolute; transform:translate(-50%,-50%); text-align:center; }
+    .player .ball { width:42px; height:42px; border-radius:50%; background:rgba(255,255,255,.9); display:grid; place-items:center; font-weight:700; border:2px solid rgba(0,0,0,.1); }
+    
+    .player.starter .ball { 
+      box-shadow: 0 0 10px 3px rgba(34,197,94,0.8); 
+      border-color: #22c55e;
+    }
+
+    .player .label { margin-top:4px; padding:2px 8px; border-radius:999px; background:rgba(0,0,0,.7); color:#fff; font-size:10px; font-weight:600; max-width:180px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+    .bench-section .benchgrid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+    .bench-section .benchitem{ background:#f8fafc; border:1px solid var(--ring); border-radius:10px; padding:8px; font-size:12px; }
+    .bench-meta { font-size:12px; color:var(--muted); }
+
+    .dot-tag { display:inline-block; width:10px; height:10px; border-radius:50%; margin-left:6px; vertical-align:middle; border:1px solid rgba(0,0,0,.15); }
+    .dot-red { background:#ef4444; }
+    .dot-blue { background:#3b82f6; }
+    .dot-green { background:#22c55e; }
+    .dot-gray { background:#9ca3af; }
+
+
+    .between { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .stack { display:flex; flex-direction:column; gap:8px; }
+    .btn { border:1px solid var(--ring); background:#fff; border-radius:10px; padding:8px 10px; cursor:pointer; font-weight:600; }
+    .btn.active { background:var(--accent); border-color:#047857; color:#fff; }
+
+    input[type="number"], input[type="text"]{ width:90px; padding:6px 8px; border:1px solid var(--ring); border-radius:8px; font-weight:600; }
+    input[type="text"]{ width:100%; font-weight:500; }
+
+    .budget-row{ margin-top:8px; font-size:14px; }
+    .badge { font-size:12px; color:#fff; background:#111827; padding:2px 8px; border-radius:999px; }
+
+    .selected-list { display:flex; flex-direction:column; gap:8px; max-height: 250px; overflow-y: auto; }
+    .player-chip { display:flex; justify-content:space-between; align-items:center; padding:8px 12px; border:1px solid var(--ring); border-radius:10px; background:#f8fafc; }
+    .player-chip.active { background:#d1fae5; border-color:#34d399; }
+    .player-chip .btn { font-size:12px; padding:4px 8px; }
+
+    .row-item { display:flex; align-items:center; gap:8px; }
+    .row-meta { font-size:12px; color:var(--muted); min-width: 200px; text-align:right; }
+    @media (max-width:480px){ .row-meta{ min-width:auto; } }
+
+
+/* === Animazioni ingresso titolare (tutti i ruoli) === */
+@keyframes starter-pop {
+  0%   { opacity: 0; transform: translate(-50%,-52%) scale(0.9); }
+  60%  { opacity: 1; transform: translate(-50%,-50%) scale(1.03); }
+  100% { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+}
+@keyframes label-fade {
+  0%   { opacity: 0; transform: translateY(-4px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.player.starter { animation: starter-pop .35s ease-out both; }
+.player.starter .label { animation: label-fade .40s ease-out .05s both; }
+
+
+/* === StadiUM stands & moving lights === */
+@keyframes field-light-pan {
+  0%   { background-position: -220% 0, center; }
+  100% { background-position: 220% 0, center; }
+}
+
+
+/* Stands (left & right) inside the field area */
+.field::before, .field::after{
+  content:"";
+  position:absolute;
+  top:0;
+  height:100%;
+  width:60px;
+  z-index:0;
+  pointer-events:none;
+  border-top:4px solid rgba(255,255,255,.6);
+  border-bottom:4px solid rgba(255,255,255,.6);
+}
+.field::before{
+  left:0;
+  background:
+    linear-gradient(to right, rgba(17,24,39,.9), rgba(17,24,39,.6)),
+    repeating-linear-gradient(0deg, #1f2937 0 12px, #111827 12px 24px);
+  box-shadow: inset -8px 0 12px rgba(0,0,0,.35);
+  border-top-left-radius:12px;
+  border-bottom-left-radius:12px;
+}
+.field::after{
+  right:0;
+  background:
+    linear-gradient(to left, rgba(17,24,39,.9), rgba(17,24,39,.6)),
+    repeating-linear-gradient(0deg, #1f2937 0 12px, #111827 12px 24px);
+  box-shadow: inset 8px 0 12px rgba(0,0,0,.35);
+  border-top-right-radius:12px;
+  border-bottom-right-radius:12px;
+}
+
+/* Ensure field lines & players render above stands */
+.field .line, .field .circle, .field .dot, .player { position:absolute; z-index:1; }
+
+
+/* Animated crowd effect for side stands */
+@keyframes crowd-move {
+  0%, 100% { background-position: 0 0, 0 0; }
+  50% { background-position: 8px 0, 0 0; }
+}
+.field::before, .field::after {
+  animation: crowd-move 2s infinite alternate;
+  background-size: 24px 24px, auto;
+}
+
+
+/* Enlarge player names on the field */
+.player .label {
+  font-size: 16px !important;
+  font-weight: 800;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.4);
+}
+
+</style>
+
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <div class="container" id="root"></div>
+
+  <script type="text/babel" data-presets="react">
+    const {useMemo, useState, useEffect} = React;
+
+    /* -------------------- Formazioni & util -------------------- */
+    const FORMATIONS = [
+      { code: "4-3-3", defenders: 4, midfielders: 3, forwards: 3 },
+      { code: "3-4-3", defenders: 3, midfielders: 4, forwards: 3 },
+      { code: "4-4-2", defenders: 4, midfielders: 4, forwards: 2 },
+      { code: "3-5-2", defenders: 3, midfielders: 5, forwards: 2 },
+      { code: "5-3-2", defenders: 5, midfielders: 3, forwards: 2 },
+      { code: "4-5-1", defenders: 4, midfielders: 5, forwards: 1 },
+      { code: "5-4-1", defenders: 5, midfielders: 4, forwards: 1 },
+    ];
+    function getXPositions(n){ if(n<=0) return []; const step=100/(n+1); return Array.from({length:n},(_,i)=> step*(i+1)); }
+    function uid(str){
+      const s = str.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-");
+      let h = 0;
+      for (let i=0; i<s.length; i++){ h = ((h<<5)-h) + s.charCodeAt(i); h |= 0; }
+      return "id-" + (h>>>0).toString(36);
+    }
+    function initials(name){ return name.split(/\s+/).filter(Boolean).slice(0,2).map(s=>s[0]).join("").toUpperCase(); }
+    const normalize = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+
+    function loadJSON(key, fallback){ try{ const v=localStorage.getItem(key); return v? JSON.parse(v): fallback; }catch(e){ return fallback; } }
+    function saveJSON(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){} }
+
+
+    /* -------------------- Dati: Portieri / Difensori / Centrocampisti -------------------- */
+    const RAW_PLAYERS = [
+  { team: "Cremonese", role: "P", names: ["Audero"] },
+  { team: "Como", role: "P", names: ["Butez"] },
+  { team: "Inter", role: "P", names: ["Calligaris"] },
+  { team: "Cagliari", role: "P", names: ["Caprile"] },
+  { team: "Atalanta", role: "P", names: ["Carnesecchi"] },
+  { team: "Cagliari", role: "P", names: ["Ciocci"] },
+  { team: "Napoli", role: "P", names: ["Contini"] },
+  { team: "Parma", role: "P", names: ["Corvi"] },
+  { team: "Fiorentina", role: "P", names: ["De Gea"] },
+  { team: "Inter", role: "P", names: ["Di Gennaro R"] },
+  { team: "Juventus", role: "P", names: ["Di Gregorio"] },
+  { team: "Lecce", role: "P", names: ["Falcone"] },
+  { team: "Lecce", role: "P", names: ["Fruchtl"] },
+  { team: "Lazio", role: "P", names: ["Furlanetto"] },
+  { team: "Roma", role: "P", names: ["Gollini"] },
+  { team: "Torino", role: "P", names: ["Israel"] },
+  { team: "Genoa", role: "P", names: ["Leali"] },
+  { team: "Fiorentina", role: "P", names: ["Lezzerini"] },
+  { team: "Milan", role: "P", names: ["Maignan"] },
+  { team: "Lazio", role: "P", names: ["Mandas"] },
+  { team: "Inter", role: "P", names: ["Martinez J"] },
+  { team: "Fiorentina", role: "P", names: ["Martinelli T"] },
+  { team: "Napoli", role: "P", names: ["Meret"] },
+  { team: "Napoli", role: "P", names: ["Milinkovic-Savic V"] },
+  { team: "Verona", role: "P", names: ["Montipo'"] },
+  { team: "Sassuolo", role: "P", names: ["Muric A"] },
+  { team: "Cremonese", role: "P", names: ["Nava"] },
+  { team: "Pisa", role: "P", names: ["Nicolas"] },
+  { team: "Udinese", role: "P", names: ["Nunziante"] },
+  { team: "Udinese", role: "P", names: ["Okoye"] },
+  { team: "Udinese", role: "P", names: ["Padelli"] },
+  { team: "Torino", role: "P", names: ["Paleari"] },
+  { team: "Verona", role: "P", names: ["Perilli"] },
+  { team: "Juventus", role: "P", names: ["Perin"] },
+  { team: "Bologna", role: "P", names: ["Pessina M"] },
+  { team: "Juventus", role: "P", names: ["Pinsoglio"] },
+  { team: "Torino", role: "P", names: ["Popa"] },
+  { team: "Lazio", role: "P", names: ["Provedel"] },
+  { team: "Cagliari", role: "P", names: ["Radunovic"] },
+  { team: "Bologna", role: "P", names: ["Ravaglia F"] },
+  { team: "Parma", role: "P", names: ["Rinaldi"] },
+  { team: "Atalanta", role: "P", names: ["Rossi F"] },
+  { team: "Lecce", role: "P", names: ["Samooja"] },
+  { team: "Cremonese", role: "P", names: ["Saro"] },
+  { team: "Sassuolo", role: "P", names: ["Satalino"] },
+  { team: "Udinese", role: "P", names: ["Sava"] },
+  { team: "Pisa", role: "P", names: ["Scuffet"] },
+  { team: "Pisa", role: "P", names: ["Semper"] },
+  { team: "Genoa", role: "P", names: ["Siegrist"] },
+  { team: "Cremonese", role: "P", names: ["Silvestri"] },
+  { team: "Bologna", role: "P", names: ["Skorupski"] },
+  { team: "Genoa", role: "P", names: ["Sommariva"] },
+  { team: "Inter", role: "P", names: ["Sommer"] },
+  { team: "Atalanta", role: "P", names: ["Sportiello"] },
+  { team: "Parma", role: "P", names: ["Suzuki"] },
+  { team: "Roma", role: "P", names: ["Svilar"] },
+  { team: "Milan", role: "P", names: ["Terracciano"] },
+  { team: "Milan", role: "P", names: ["Torriani"] },
+  { team: "Sassuolo", role: "P", names: ["Turati"] },
+  { team: "Napoli", role: "P", names: ["Turi"] },
+  { team: "Roma", role: "P", names: ["Vasquez D"] },
+  { team: "Como", role: "P", names: ["Vigorito"] },
+  { team: "Sassuolo", role: "P", names: ["Zacchi"] },
+  { team: "Roma", role: "P", names: ["Zelezny"] },
+  { team: "Inter", role: "D", names: ["Acerbi"] },
+  { team: "Lecce", role: "D", names: ["Addo"] },
+  { team: "Atalanta", role: "D", names: ["Ahanor"] },
+  { team: "Como", role: "D", names: ["Alex Valle"] },
+  { team: "Inter", role: "D", names: ["Alexiou"] },
+  { team: "Roma", role: "D", names: ["Angelino"] },
+  { team: "Pisa", role: "D", names: ["Angori"] },
+  { team: "Milan", role: "D", names: ["Athekame"] },
+  { team: "Atalanta", role: "D", names: ["Bakker"] },
+  { team: "Parma", role: "D", names: ["Balogh"] },
+  { team: "Cremonese", role: "D", names: ["Barbieri"] },
+  { team: "Milan", role: "D", names: ["Bartesaghi"] },
+  { team: "Cremonese", role: "D", names: ["Baschirotto"] },
+  { team: "Inter", role: "D", names: ["Bastoni"] },
+  { team: "Verona", role: "D", names: ["Belghali"] },
+  { team: "Verona", role: "D", names: ["Bella-Kotchap"] },
+  { team: "Atalanta", role: "D", names: ["Bellanova"] },
+  { team: "Udinese", role: "D", names: ["Bertola"] },
+  { team: "Napoli", role: "D", names: ["Beukema"] },
+  { team: "Torino", role: "D", names: ["Bianay Balcot"] },
+  { team: "Cremonese", role: "D", names: ["Bianchetti"] },
+  { team: "Torino", role: "D", names: ["Biraghi"] },
+  { team: "Inter", role: "D", names: ["Bisseck"] },
+  { team: "Atalanta", role: "D", names: ["Bonfanti"] },
+  { team: "Bologna", role: "D", names: ["Bonifazi"] },
+  { team: "Verona", role: "D", names: ["Bradaric D"] },
+  { team: "Juventus", role: "D", names: ["Bremer"] },
+  { team: "Parma", role: "D", names: ["Britschgi"] },
+  { team: "Napoli", role: "D", names: ["Buongiorno"] },
+  { team: "Juventus", role: "D", names: ["Cabal"] },
+  { team: "Pisa", role: "D", names: ["Calabresi"] },
+  { team: "Juventus", role: "D", names: ["Cambiaso"] },
+  { team: "Sassuolo", role: "D", names: ["Cande"] },
+  { team: "Pisa", role: "D", names: ["Canestrelli"] },
+  { team: "Pisa", role: "D", names: ["Caracciolo A"] },
+  { team: "Inter", role: "D", names: ["Carlos Augusto"] },
+  { team: "Bologna", role: "D", names: ["Casale"] },
+  { team: "Como", role: "D", names: ["Cassandro"] },
+  { team: "Cremonese", role: "D", names: ["Ceccherini"] },
+  { team: "Roma", role: "D", names: ["Celik"] },
+  { team: "Verona", role: "D", names: ["Cham"] },
+  { team: "Parma", role: "D", names: ["Circati"] },
+  { team: "Atalanta", role: "D", names: ["Cittadini"] },
+  { team: "Inter", role: "D", names: ["Cocchi"] },
+  { team: "Torino", role: "D", names: ["Coco S"] },
+  { team: "Fiorentina", role: "D", names: ["Comuzzo"] },
+  { team: "Pisa", role: "D", names: ["Coppola Fr"] },
+  { team: "Bologna", role: "D", names: ["Corazza"] },
+  { team: "Pisa", role: "D", names: ["Cuadrado"] },
+  { team: "Lecce", role: "D", names: ["Danilo Veiga"] },
+  { team: "Inter", role: "D", names: ["Darmian"] },
+  { team: "Bologna", role: "D", names: ["De Silvestri"] },
+  { team: "Inter", role: "D", names: ["De Vrij"] },
+  { team: "Milan", role: "D", names: ["De Winter"] },
+  { team: "Atalanta", role: "D", names: ["Del Lungo"] },
+  { team: "Parma", role: "D", names: ["Delprato"] },
+  { team: "Torino", role: "D", names: ["Dembele A"] },
+  { team: "Pisa", role: "D", names: ["Denoon"] },
+  { team: "Napoli", role: "D", names: ["Di Lorenzo"] },
+  { team: "Cagliari", role: "D", names: ["Di Pardo"] },
+  { team: "Inter", role: "D", names: ["Dimarco"] },
+  { team: "Atalanta", role: "D", names: ["Djimsiti"] },
+  { team: "Fiorentina", role: "D", names: ["Dodo D"] },
+  { team: "Sassuolo", role: "D", names: ["Doig"] },
+  { team: "Como", role: "D", names: ["Dossena A"] },
+  { team: "Inter", role: "D", names: ["Dumfries"] },
+  { team: "Verona", role: "D", names: ["Ebosse"] },
+  { team: "Udinese", role: "D", names: ["Ehizibue"] },
+  { team: "Pisa", role: "D", names: ["Esteves T"] },
+  { team: "Milan", role: "D", names: ["Estupinan"] },
+  { team: "Lazio", role: "D", names: ["Fares"] },
+  { team: "Como", role: "D", names: ["Fellipe Jack"] },
+  { team: "Verona", role: "D", names: ["Feola"] },
+  { team: "Cremonese", role: "D", names: ["Floriani M"] },
+  { team: "Cremonese", role: "D", names: ["Folino"] },
+  { team: "Fiorentina", role: "D", names: ["Fortini"] },
+  { team: "Verona", role: "D", names: ["Frese"] },
+  { team: "Milan", role: "D", names: ["Gabbia"] },
+  { team: "Lecce", role: "D", names: ["Gallo"] },
+  { team: "Lecce", role: "D", names: ["Gaspar K"] },
+  { team: "Juventus", role: "D", names: ["Gatti"] },
+  { team: "Roma", role: "D", names: ["Ghilardi"] },
+  { team: "Lazio", role: "D", names: ["Gigot"] },
+  { team: "Lazio", role: "D", names: ["Gila"] },
+  { team: "Udinese", role: "D", names: ["Goglichidze"] },
+  { team: "Como", role: "D", names: ["Goldaniga"] },
+  { team: "Juventus", role: "D", names: ["Gonzalez F"] },
+  { team: "Fiorentina", role: "D", names: ["Gosens"] },
+  { team: "Lecce", role: "D", names: ["Guilbert"] },
+  { team: "Napoli", role: "D", names: ["Gutierrez M"] },
+  { team: "Bologna", role: "D", names: ["Heggem"] },
+  { team: "Roma", role: "D", names: ["Hermoso"] },
+  { team: "Atalanta", role: "D", names: ["Hien"] },
+  { team: "Bologna", role: "D", names: ["Holm"] },
+  { team: "Lazio", role: "D", names: ["Hysaj"] },
+  { team: "Cagliari", role: "D", names: ["Idrissi"] },
+  { team: "Sassuolo", role: "D", names: ["Idzes"] },
+  { team: "Bologna", role: "D", names: ["Ilic M"] },
+  { team: "Torino", role: "D", names: ["Ismajli"] },
+  { team: "Lecce", role: "D", names: ["Jean"] },
+  { team: "Milan", role: "D", names: ["Jimenez A"] },
+  { team: "Juventus", role: "D", names: ["Joao Mario N"] },
+  { team: "Napoli", role: "D", names: ["Juan Jesus"] },
+  { team: "Udinese", role: "D", names: ["Kabasele"] },
+  { team: "Juventus", role: "D", names: ["Kalulu"] },
+  { team: "Udinese", role: "D", names: ["Kamara"] },
+  { team: "Lazio", role: "D", names: ["Kamenovic"] },
+  { team: "Juventus", role: "D", names: ["Kelly"] },
+  { team: "Como", role: "D", names: ["Kempf"] },
+  { team: "Atalanta", role: "D", names: ["Kolasinac"] },
+  { team: "Fiorentina", role: "D", names: ["Kospo"] },
+  { team: "Atalanta", role: "D", names: ["Kossounou"] },
+  { team: "Fiorentina", role: "D", names: ["Kouadio"] },
+  { team: "Lecce", role: "D", names: ["Kouassi"] },
+  { team: "Como", role: "D", names: ["Kovacik"] },
+  { team: "Udinese", role: "D", names: ["Kristensen T"] },
+  { team: "Torino", role: "D", names: ["Lazaro"] },
+  { team: "Lazio", role: "D", names: ["Lazzari M"] },
+  { team: "Parma", role: "D", names: ["Lovik"] },
+  { team: "Bologna", role: "D", names: ["Lucumi"] },
+  { team: "Cagliari", role: "D", names: ["Luperto"] },
+  { team: "Pisa", role: "D", names: ["Lusuardi"] },
+  { team: "Bologna", role: "D", names: ["Lykogiannis"] },
+  { team: "Sassuolo", role: "D", names: ["Macchioni"] },
+  { team: "Roma", role: "D", names: ["Mancini"] },
+  { team: "Cremonese", role: "D", names: ["Marcandalli"] },
+  { team: "Genoa", role: "D", names: ["Mari"] },
+  { team: "Fiorentina", role: "D", names: ["Marianucci"] },
+  { team: "Napoli", role: "D", names: ["Maripan"] },
+  { team: "Torino", role: "D", names: ["Martin"] },
+  { team: "Lazio", role: "D", names: ["Marusic"] },
+  { team: "Torino", role: "D", names: ["Masina"] },
+  { team: "Napoli", role: "D", names: ["Mathias Olivera"] },
+  { team: "Napoli", role: "D", names: ["Mazzocchi"] },
+  { team: "Pisa", role: "D", names: ["Mbambi"] },
+  { team: "Cagliari", role: "D", names: ["Mina"] },
+  { team: "Bologna", role: "D", names: ["Miranda J"] },
+  { team: "Sassuolo", role: "D", names: ["Missori"] },
+  { team: "Como", role: "D", names: ["Moreno A"] },
+  { team: "Sassuolo", role: "D", names: ["Muharemovic"] },
+  { team: "Lecce", role: "D", names: ["Ndaba"] },
+  { team: "Parma", role: "D", names: ["Ndiaye A"] },
+  { team: "Roma", role: "D", names: ["Ndicka"] },
+  { team: "Verona", role: "D", names: ["Nelsson"] },
+  { team: "Genoa", role: "D", names: ["Norton-Cuffy"] },
+  { team: "Lazio", role: "D", names: ["Nuno Tavares"] },
+  { team: "Cagliari", role: "D", names: ["Obert"] },
+  { team: "Sassuolo", role: "D", names: ["Odenthal"] },
+  { team: "Genoa", role: "D", names: ["Ostigard"] },
+  { team: "Genoa", role: "D", names: ["Otoa"] },
+  { team: "Verona", role: "D", names: ["Oyegoke"] },
+  { team: "Inter", role: "D", names: ["Palacios"] },
+  { team: "Udinese", role: "D", names: ["Palma M"] },
+  { team: "Fiorentina", role: "D", names: ["Parisi F"] },
+  { team: "Lazio", role: "D", names: ["Patric"] },
+  { team: "Inter", role: "D", names: ["Pavard"] },
+  { team: "Milan", role: "D", names: ["Pavlovic S"] },
+  { team: "Sassuolo", role: "D", names: ["Paz Y"] },
+  { team: "Torino", role: "D", names: ["Pedersen"] },
+  { team: "Juventus", role: "D", names: ["Pedro Felipe"] },
+  { team: "Lazio", role: "D", names: ["Pellegrini Lu"] },
+  { team: "Lecce", role: "D", names: ["Perez M"] },
+  { team: "Cremonese", role: "D", names: ["Pezzella"] },
+  { team: "Sassuolo", role: "D", names: ["Pieragnolo"] },
+  { team: "Cagliari", role: "D", names: ["Pintus"] },
+  { team: "Fiorentina", role: "D", names: ["Pongracic"] },
+  { team: "Bologna", role: "D", names: ["Posch"] },
+  { team: "Lazio", role: "D", names: ["Provstgaard"] },
+  { team: "Como", role: "D", names: ["Ramon J"] },
+  { team: "Fiorentina", role: "D", names: ["Ranieri"] },
+  { team: "Roma", role: "D", names: ["Rensch"] },
+  { team: "Cremonese", role: "D", names: ["Rocchetti"] },
+  { team: "Sassuolo", role: "D", names: ["Romagna"] },
+  { team: "Lazio", role: "D", names: ["Romagnoli A"] },
+  { team: "Juventus", role: "D", names: ["Rouhi"] },
+  { team: "Napoli", role: "D", names: ["Rrahmani"] },
+  { team: "Juventus", role: "D", names: ["Rugani"] },
+  { team: "Udinese", role: "D", names: ["Rui Modesto"] },
+  { team: "Pisa", role: "D", names: ["Rus"] },
+  { team: "Genoa", role: "D", names: ["Sabelli"] },
+  { team: "Como", role: "D", names: ["Sala M"] },
+  { team: "Roma", role: "D", names: ["Salah Eddine"] },
+  { team: "Roma", role: "D", names: ["Sangare'"] },
+  { team: "Juventus", role: "D", names: ["Savona"] },
+  { team: "Torino", role: "D", names: ["Sazonov"] },
+  { team: "Atalanta", role: "D", names: ["Scalvini"] },
+  { team: "Torino", role: "D", names: ["Schuurs"] },
+  { team: "Lecce", role: "D", names: ["Scott"] },
+  { team: "Cremonese", role: "D", names: ["Sernicola"] },
+  { team: "Lecce", role: "D", names: ["Siebert"] },
+  { team: "Verona", role: "D", names: ["Slotsager"] },
+  { team: "Como", role: "D", names: ["Smolcic"] },
+  { team: "Udinese", role: "D", names: ["Solet"] },
+  { team: "Napoli", role: "D", names: ["Spinazzola"] },
+  { team: "Cremonese", role: "D", names: ["Terracciano F"] },
+  { team: "Lecce", role: "D", names: ["Tiago Gabriel"] },
+  { team: "Milan", role: "D", names: ["Tomori"] },
+  { team: "Parma", role: "D", names: ["Troilo"] },
+  { team: "Verona", role: "D", names: ["Unai Nunez"] },
+  { team: "Parma", role: "D", names: ["Valenti"] },
+  { team: "Verona", role: "D", names: ["Valentini N"] },
+  { team: "Parma", role: "D", names: ["Valeri"] },
+  { team: "Como", role: "D", names: ["Van der Brempt"] },
+  { team: "Genoa", role: "D", names: ["Vasquez"] },
+  { team: "Fiorentina", role: "D", names: ["Viti"] },
+  { team: "Bologna", role: "D", names: ["Vitik"] },
+  { team: "Genoa", role: "D", names: ["Vogliacco"] },
+  { team: "Como", role: "D", names: ["Vojvoda"] },
+  { team: "Sassuolo", role: "D", names: ["Walukiewicz"] },
+  { team: "Roma", role: "D", names: ["Wesley F"] },
+  { team: "Atalanta", role: "D", names: ["Zalewski"] },
+  { team: "Napoli", role: "D", names: ["Zanoli"] },
+  { team: "Cagliari", role: "D", names: ["Zappa"] },
+  { team: "Atalanta", role: "D", names: ["Zappacosta"] },
+  { team: "Udinese", role: "D", names: ["Zemura"] },
+  { team: "Bologna", role: "D", names: ["Zortea"] },
+  { team: "Como", role: "C", names: ["Addai"] },
+  { team: "Milan", role: "C", names: ["Adli"] },
+  { team: "Cagliari", role: "C", names: ["Adopo"] },
+  { team: "Juventus", role: "C", names: ["Adzic"] },
+  { team: "Pisa", role: "C", names: ["Aebischer"] },
+  { team: "Inter", role: "C", names: ["Agbonifo"] },
+  { team: "Pisa", role: "C", names: ["Akinsanmiro"] },
+  { team: "Lecce", role: "C", names: ["Alex Sala"] },
+  { team: "Como", role: "C", names: ["Ali Jasim"] },
+  { team: "Napoli", role: "C", names: ["Anguissa"] },
+  { team: "Torino", role: "C", names: ["Anjorin"] },
+  { team: "Pisa", role: "C", names: ["Arena"] },
+  { team: "Torino", role: "C", names: ["Asllani"] },
+  { team: "Como", role: "C", names: ["Assane Diao"] },
+  { team: "Udinese", role: "C", names: ["Atta"] },
+  { team: "Roma", role: "C", names: ["Bailey"] },
+  { team: "Roma", role: "C", names: ["Baldanzi"] },
+  { team: "Como", role: "C", names: ["Ballet"] },
+  { team: "Fiorentina", role: "C", names: ["Barak"] },
+  { team: "Inter", role: "C", names: ["Barella"] },
+  { team: "Lazio", role: "C", names: ["Basic"] },
+  { team: "Como", role: "C", names: ["Baturina"] },
+  { team: "Parma", role: "C", names: ["Begic"] },
+  { team: "Lazio", role: "C", names: ["Belahyane"] },
+  { team: "Milan", role: "C", names: ["Bennacer"] },
+  { team: "Inter", role: "C", names: ["Berenbruch"] },
+  { team: "Lecce", role: "C", names: ["Berisha M"] },
+  { team: "Parma", role: "C", names: ["Bernabe'"] },
+  { team: "Bologna", role: "C", names: ["Bernardeschi"] },
+  { team: "Atalanta", role: "C", names: ["Bernasconi"] },
+  { team: "Verona", role: "C", names: ["Bernede"] },
+  { team: "Fiorentina", role: "C", names: ["Bianco A"] },
+  { team: "Genoa", role: "C", names: ["Bohinen"] },
+  { team: "Sassuolo", role: "C", names: ["Boloca"] },
+  { team: "Cremonese", role: "C", names: ["Bondo"] },
+  { team: "Roma", role: "C", names: ["Bove"] },
+  { team: "Atalanta", role: "C", names: ["Brescianini"] },
+  { team: "Bologna", role: "C", names: ["Byar"] },
+  { team: "Inter", role: "C", names: ["Calhanoglu"] },
+  { team: "Sassuolo", role: "C", names: ["Caligara"] },
+  { team: "Como", role: "C", names: ["Caqueret"] },
+  { team: "Genoa", role: "C", names: ["Carboni V"] },
+  { team: "Torino", role: "C", names: ["Casadei"] },
+  { team: "Atalanta", role: "C", names: ["Cassa"] },
+  { team: "Cremonese", role: "C", names: ["Castagnetti"] },
+  { team: "Lazio", role: "C", names: ["Cataldi"] },
+  { team: "Cagliari", role: "C", names: ["Cavuoti"] },
+  { team: "Verona", role: "C", names: ["Charlys"] },
+  { team: "Milan", role: "C", names: ["Chukwueze"] },
+  { team: "Torino", role: "C", names: ["Ciammaglichella"] },
+  { team: "Roma", role: "C", names: ["Coletta"] },
+  { team: "Cremonese", role: "C", names: ["Collocolo"] },
+  { team: "Juventus", role: "C", names: ["Conceicao"] },
+  { team: "Lecce", role: "C", names: ["Coulibaly L"] },
+  { team: "Juventus", role: "C", names: ["Crapisto"] },
+  { team: "Roma", role: "C", names: ["Cristante"] },
+  { team: "Genoa", role: "C", names: ["Cuenca"] },
+  { team: "Como", role: "C", names: ["Da Cunha"] },
+  { team: "Roma", role: "C", names: ["Darboe"] },
+  { team: "Napoli", role: "C", names: ["De Bruyne"] },
+  { team: "Atalanta", role: "C", names: ["De Ketelaere"] },
+  { team: "Atalanta", role: "C", names: ["De Roon"] },
+  { team: "Cagliari", role: "C", names: ["Deiola"] },
+  { team: "Como", role: "C", names: ["Dele Alli"] },
+  { team: "Lazio", role: "C", names: ["Dele Bashiru"] },
+  { team: "Inter", role: "C", names: ["Diouf A"] },
+  { team: "Bologna", role: "C", names: ["Dominguez B"] },
+  { team: "Atalanta", role: "C", names: ["Ederson J"] },
+  { team: "Udinese", role: "C", names: ["Ekkelenkamp"] },
+  { team: "Roma", role: "C", names: ["El Aynaoui"] },
+  { team: "Genoa", role: "C", names: ["Ellertsson"] },
+  { team: "Como", role: "C", names: ["Engelhardt"] },
+  { team: "Parma", role: "C", names: ["Estevez"] },
+  { team: "Bologna", role: "C", names: ["Fabbian"] },
+  { team: "Sassuolo", role: "C", names: ["Fadera"] },
+  { team: "Fiorentina", role: "C", names: ["Fagioli"] },
+  { team: "Fiorentina", role: "C", names: ["Fazzini"] },
+  { team: "Cagliari", role: "C", names: ["Felici"] },
+  { team: "Bologna", role: "C", names: ["Ferguson"] },
+  { team: "Milan", role: "C", names: ["Fofana Y"] },
+  { team: "Cagliari", role: "C", names: ["Folorunsho"] },
+  { team: "Inter", role: "C", names: ["Frattesi"] },
+  { team: "Genoa", role: "C", names: ["Frendrup"] },
+  { team: "Bologna", role: "C", names: ["Freuler"] },
+  { team: "Cagliari", role: "C", names: ["Gaetano"] },
+  { team: "Sassuolo", role: "C", names: ["Ghion"] },
+  { team: "Napoli", role: "C", names: ["Gilmour"] },
+  { team: "Torino", role: "C", names: ["Gineitis"] },
+  { team: "Lecce", role: "C", names: ["Gorter"] },
+  { team: "Cremonese", role: "C", names: ["Grassi"] },
+  { team: "Genoa", role: "C", names: ["Gronbaek"] },
+  { team: "Lazio", role: "C", names: ["Guendouzi"] },
+  { team: "Parma", role: "C", names: ["Haj Mohamed"] },
+  { team: "Verona", role: "C", names: ["Harroui"] },
+  { team: "Napoli", role: "C", names: ["Hasa"] },
+  { team: "Lecce", role: "C", names: ["Helgason"] },
+  { team: "Parma", role: "C", names: ["Hernani"] },
+  { team: "Pisa", role: "C", names: ["Hojholt"] },
+  { team: "Sassuolo", role: "C", names: ["Jannoni"] },
+  { team: "Torino", role: "C", names: ["Ilic"] },
+  { team: "Torino", role: "C", names: ["Ilkhan"] },
+  { team: "Fiorentina", role: "C", names: ["Infantino"] },
+  { team: "Lazio", role: "C", names: ["Isaksen"] },
+  { team: "Milan", role: "C", names: ["Jashari"] },
+  { team: "Pisa", role: "C", names: ["Jevsenak"] },
+  { team: "Lecce", role: "C", names: ["Kaba"] },
+  { team: "Bologna", role: "C", names: ["Karlsson"] },
+  { team: "Udinese", role: "C", names: ["Karlstrom"] },
+  { team: "Verona", role: "C", names: ["Kastanos"] },
+  { team: "Como", role: "C", names: ["Kone B"] },
+  { team: "Sassuolo", role: "C", names: ["Kone I"] },
+  { team: "Juventus", role: "C", names: ["Koopmeiners"] },
+  { team: "Juventus", role: "C", names: ["Kostic"] },
+  { team: "Como", role: "C", names: ["Kuhn"] },
+  { team: "Genoa", role: "C", names: ["Lafont G"] },
+  { team: "Pisa", role: "C", names: ["Leris"] },
+  { team: "Sassuolo", role: "C", names: ["Lipani"] },
+  { team: "Napoli", role: "C", names: ["Lobotka"] },
+  { team: "Juventus", role: "C", names: ["Locatelli M"] },
+  { team: "Milan", role: "C", names: ["Loftus-Cheek"] },
+  { team: "Udinese", role: "C", names: ["Lovric"] },
+  { team: "Inter", role: "C", names: ["Luis Henrique"] },
+  { team: "Atalanta", role: "C", names: ["Maldini D"] },
+  { team: "Lecce", role: "C", names: ["Maleh"] },
+  { team: "Genoa", role: "C", names: ["Malinovskyi"] },
+  { team: "Parma", role: "C", names: ["Mandela Keita"] },
+  { team: "Fiorentina", role: "C", names: ["Mandragora"] },
+  { team: "Roma", role: "C", names: ["Manu Kone"] },
+  { team: "Atalanta", role: "C", names: ["Manzoni A"] },
+  { team: "Lecce", role: "C", names: ["Marchwinski"] },
+  { team: "Lazio", role: "C", names: ["Marcos Antonio"] },
+  { team: "Pisa", role: "C", names: ["Marin M"] },
+  { team: "Genoa", role: "C", names: ["Masini"] },
+  { team: "Sassuolo", role: "C", names: ["Matic"] },
+  { team: "Como", role: "C", names: ["Mazzaglia"] },
+  { team: "Cagliari", role: "C", names: ["Mazzitelli"] },
+  { team: "Juventus", role: "C", names: ["McKennie"] },
+  { team: "Napoli", role: "C", names: ["McTominay"] },
+  { team: "Genoa", role: "C", names: ["Messias"] },
+  { team: "Udinese", role: "C", names: ["Miller"] },
+  { team: "Juventus", role: "C", names: ["Miretti"] },
+  { team: "Verona", role: "C", names: ["Mitrovic"] },
+  { team: "Inter", role: "C", names: ["Mkhitaryan"] },
+  { team: "Milan", role: "C", names: ["Modric"] },
+  { team: "Lecce", role: "C", names: ["Morente"] },
+  { team: "Bologna", role: "C", names: ["Moro N"] },
+  { team: "Lazio", role: "C", names: ["Munoz"] },
+  { team: "Milan", role: "C", names: ["Musah"] },
+  { team: "Fiorentina", role: "C", names: ["Ndour"] },
+  { team: "Napoli", role: "C", names: ["Neres"] },
+  { team: "Verona", role: "C", names: ["Niasse"] },
+  { team: "Como", role: "C", names: ["Nico Paz"] },
+  { team: "Torino", role: "C", names: ["Njie"] },
+  { team: "Napoli", role: "C", names: ["Noa Lang"] },
+  { team: "Parma", role: "C", names: ["Ondrejka"] },
+  { team: "Parma", role: "C", names: ["Ordonez"] },
+  { team: "Parma", role: "C", names: ["Oristanio"] },
+  { team: "Bologna", role: "C", names: ["Orsolini"] },
+  { team: "Lecce", role: "C", names: ["Oudin"] },
+  { team: "Cagliari", role: "C", names: ["Palestra"] },
+  { team: "Genoa", role: "C", names: ["Papadopoulos"] },
+  { team: "Atalanta", role: "C", names: ["Pasalic"] },
+  { team: "Cremonese", role: "C", names: ["Payero"] },
+  { team: "Udinese", role: "C", names: ["Pejicic"] },
+  { team: "Roma", role: "C", names: ["Pellegrini"] },
+  { team: "Torino", role: "C", names: ["Perciun"] },
+  { team: "Como", role: "C", names: ["Perrone"] },
+  { team: "Pisa", role: "C", names: ["Piccinini G"] },
+  { team: "Lecce", role: "C", names: ["Pierret"] },
+  { team: "Udinese", role: "C", names: ["Piotrowski"] },
+  { team: "Roma", role: "C", names: ["Pisilli"] },
+  { team: "Parma", role: "C", names: ["Plicco"] },
+  { team: "Bologna", role: "C", names: ["Pobega"] },
+  { team: "Cagliari", role: "C", names: ["Prati"] },
+  { team: "Milan", role: "C", names: ["Pulisic"] },
+  { team: "Lecce", role: "C", names: ["Rafia"] },
+  { team: "Lecce", role: "C", names: ["Ramadani"] },
+  { team: "Como", role: "C", names: ["Razi"] },
+  { team: "Milan", role: "C", names: ["Ricci S"] },
+  { team: "Fiorentina", role: "C", names: ["Richardson"] },
+  { team: "Como", role: "C", names: ["Rodriguez J"] },
+  { team: "Cagliari", role: "C", names: ["Rog"] },
+  { team: "Lazio", role: "C", names: ["Rovella"] },
+  { team: "Bologna", role: "C", names: ["Rowe"] },
+  { team: "Fiorentina", role: "C", names: ["Sabiri"] },
+  { team: "Milan", role: "C", names: ["Saelemaekers"] },
+  { team: "Atalanta", role: "C", names: ["Samardzic"] },
+  { team: "Verona", role: "C", names: ["Serdar"] },
+  { team: "Como", role: "C", names: ["Sergi Roberto"] },
+  { team: "Fiorentina", role: "C", names: ["Sohm"] },
+  { team: "Parma", role: "C", names: ["Sorensen O"] },
+  { team: "Lecce", role: "C", names: ["Sottil"] },
+  { team: "Roma", role: "C", names: ["Soule"] },
+  { team: "Genoa", role: "C", names: ["Stanciu"] },
+  { team: "Pisa", role: "C", names: ["Stengs"] },
+  { team: "Inter", role: "C", names: ["Sucic"] },
+  { team: "Atalanta", role: "C", names: ["Sulemana"] },
+  { team: "Atalanta", role: "C", names: ["Sulemana K"] },
+  { team: "Verona", role: "C", names: ["Suslov"] },
+  { team: "Torino", role: "C", names: ["Tameze"] },
+  { team: "Genoa", role: "C", names: ["Thorsby"] },
+  { team: "Sassuolo", role: "C", names: ["Thorstvedt"] },
+  { team: "Juventus", role: "C", names: ["Thuram K"] },
+  { team: "Bologna", role: "C", names: ["Tomczyk"] },
+  { team: "Inter", role: "C", names: ["Topalovic"] },
+  { team: "Pisa", role: "C", names: ["Toure Id"] },
+  { team: "Pisa", role: "C", names: ["Tramoni"] },
+  { team: "Bologna", role: "C", names: ["Urbanski"] },
+  { team: "Cremonese", role: "C", names: ["Valoti"] },
+  { team: "Cremonese", role: "C", names: ["Vandeputte"] },
+  { team: "Cremonese", role: "C", names: ["Vazquez"] },
+  { team: "Lazio", role: "C", names: ["Vecino"] },
+  { team: "Napoli", role: "C", names: ["Vergara"] },
+  { team: "Pisa", role: "C", names: ["Vignato"] },
+  { team: "Torino", role: "C", names: ["Vlasic"] },
+  { team: "Sassuolo", role: "C", names: ["Volpato C"] },
+  { team: "Milan", role: "C", names: ["Vos"] },
+  { team: "Sassuolo", role: "C", names: ["Vranckx"] },
+  { team: "Pisa", role: "C", names: ["Vural"] },
+  { team: "Verona", role: "C", names: ["Yellu Santiago"] },
+  { team: "Lecce", role: "C", names: ["Yilmaz"] },
+  { team: "Lazio", role: "C", names: ["Zaccagni"] },
+  { team: "Udinese", role: "C", names: ["Zarraga"] },
+  { team: "Cremonese", role: "C", names: ["Zerbin"] },
+  { team: "Inter", role: "C", names: ["Zielinski"] },
+  { team: "Torino", role: "A", names: ["Aboukhlal"] },
+  { team: "Torino", role: "A", names: ["Adams"] },
+  { team: "Verona", role: "A", names: ["Ajayi"] },
+  { team: "Parma", role: "A", names: ["Almqvist"] },
+  { team: "Napoli", role: "A", names: ["Ambrosino"] },
+  { team: "Verona", role: "A", names: ["Amin Sarr"] },
+  { team: "Juventus", role: "A", names: ["Anghele"] },
+  { team: "Genoa", role: "A", names: ["Ankeye"] },
+  { team: "Como", role: "A", names: ["Azon"] },
+  { team: "Lecce", role: "A", names: ["Banda"] },
+  { team: "Udinese", role: "A", names: ["Bayo"] },
+  { team: "Como", role: "A", names: ["Belotti"] },
+  { team: "Fiorentina", role: "A", names: ["Beltran"] },
+  { team: "Parma", role: "A", names: ["Benedyczak"] },
+  { team: "Sassuolo", role: "A", names: ["Berardi"] },
+  { team: "Cremonese", role: "A", names: ["Bonazzoli"] },
+  { team: "Inter", role: "A", names: ["Bonny"] },
+  { team: "Cagliari", role: "A", names: ["Borrelli"] },
+  { team: "Verona", role: "A", names: ["Braaf"] },
+  { team: "Pisa", role: "A", names: ["Buffon L"] },
+  { team: "Udinese", role: "A", names: ["Buksa A"] },
+  { team: "Lecce", role: "A", names: ["Burnete"] },
+  { team: "Lecce", role: "A", names: ["Camarda"] },
+  { team: "Bologna", role: "A", names: ["Cambiaghi"] },
+  { team: "Lazio", role: "A", names: ["Cancellieri"] },
+  { team: "Lazio", role: "A", names: ["Castellanos"] },
+  { team: "Bologna", role: "A", names: ["Castro S"] },
+  { team: "Como", role: "A", names: ["Cerri"] },
+  { team: "Parma", role: "A", names: ["Charpentier"] },
+  { team: "Napoli", role: "A", names: ["Cheddira"] },
+  { team: "Genoa", role: "A", names: ["Colombo"] },
+  { team: "Como", role: "A", names: ["Cutrone"] },
+  { team: "Bologna", role: "A", names: ["Dallinga"] },
+  { team: "Juventus", role: "A", names: ["David"] },
+  { team: "Udinese", role: "A", names: ["Davis"] },
+  { team: "Cremonese", role: "A", names: ["De Luca"] },
+  { team: "Atalanta", role: "A", names: ["De Nipoti"] },
+  { team: "Lecce", role: "A", names: ["Delle Monache"] },
+  { team: "Lazio", role: "A", names: ["Dia"] },
+  { team: "Parma", role: "A", names: ["Djuric"] },
+  { team: "Como", role: "A", names: ["Douvikas"] },
+  { team: "Roma", role: "A", names: ["Dovbyk"] },
+  { team: "Pisa", role: "A", names: ["Dubickas"] },
+  { team: "Pisa", role: "A", names: ["Durmush"] },
+  { team: "Roma", role: "A", names: ["Dybala"] },
+  { team: "Fiorentina", role: "A", names: ["Dzeko"] },
+  { team: "Genoa", role: "A", names: ["Ekhator"] },
+  { team: "Genoa", role: "A", names: ["Ekuban"] },
+  { team: "Roma", role: "A", names: ["El Shaarawy"] },
+  { team: "Inter", role: "A", names: ["Esposito F"] },
+  { team: "Cagliari", role: "A", names: ["Esposito S"] },
+  { team: "Roma", role: "A", names: ["Ferguson E"] },
+  { team: "Lazio", role: "A", names: ["Fernandes S"] },
+  { team: "Genoa", role: "A", names: ["Fini"] },
+  { team: "Parma", role: "A", names: ["Frigan"] },
+  { team: "Torino", role: "A", names: ["Gabellini"] },
+  { team: "Como", role: "A", names: ["Gabrielloni"] },
+  { team: "Milan", role: "A", names: ["Gimenez S"] },
+  { team: "Verona", role: "A", names: ["Giovane S"] },
+  { team: "Juventus", role: "A", names: ["Gonzalez N"] },
+  { team: "Fiorentina", role: "A", names: ["Gudmundsson"] },
+  { team: "Udinese", role: "A", names: ["Iker Bravo"] },
+  { team: "Bologna", role: "A", names: ["Immobile"] },
+  { team: "Cremonese", role: "A", names: ["Johnsen"] },
+  { team: "Fiorentina", role: "A", names: ["Kean"] },
+  { team: "Cagliari", role: "A", names: ["Kilicsoy"] },
+  { team: "Fiorentina", role: "A", names: ["Kouame"] },
+  { team: "Atalanta", role: "A", names: ["Krstovic"] },
+  { team: "Verona", role: "A", names: ["Lambourde"] },
+  { team: "Sassuolo", role: "A", names: ["Lauriente'"] },
+  { team: "Milan", role: "A", names: ["Leao"] },
+  { team: "Pisa", role: "A", names: ["Lind"] },
+  { team: "Verona", role: "A", names: ["Livramento"] },
+  { team: "Atalanta", role: "A", names: ["Lookman"] },
+  { team: "Napoli", role: "A", names: ["Lucca"] },
+  { team: "Napoli", role: "A", names: ["Lukaku R"] },
+  { team: "Cagliari", role: "A", names: ["Luvumbo"] },
+  { team: "Inter", role: "A", names: ["Martinez L"] },
+  { team: "Pisa", role: "A", names: ["Meister"] },
+  { team: "Juventus", role: "A", names: ["Milik"] },
+  { team: "Roma", role: "A", names: ["Misitano"] },
+  { team: "Como", role: "A", names: ["Morata"] },
+  { team: "Pisa", role: "A", names: ["Moreo"] },
+  { team: "Sassuolo", role: "A", names: ["Moro L"] },
+  { team: "Verona", role: "A", names: ["Mosquera"] },
+  { team: "Lecce", role: "A", names: ["N'Dri"] },
+  { team: "Torino", role: "A", names: ["Ngonge"] },
+  { team: "Lazio", role: "A", names: ["Noslin"] },
+  { team: "Pisa", role: "A", names: ["Nzola"] },
+  { team: "Bologna", role: "A", names: ["Odgaard"] },
+  { team: "Cremonese", role: "A", names: ["Okereke"] },
+  { team: "Bologna", role: "A", names: ["Okwonkwo"] },
+  { team: "Verona", role: "A", names: ["Orban G"] },
+  { team: "Milan", role: "A", names: ["Origi"] },
+  { team: "Cagliari", role: "A", names: ["Pavoletti"] },
+  { team: "Lazio", role: "A", names: ["Pedro R"] },
+  { team: "Parma", role: "A", names: ["Pellegrino Ma"] },
+  { team: "Fiorentina", role: "A", names: ["Piccoli"] },
+  { team: "Sassuolo", role: "A", names: ["Pierini"] },
+  { team: "Lecce", role: "A", names: ["Pierotti"] },
+  { team: "Sassuolo", role: "A", names: ["Pinamonti"] },
+  { team: "Como", role: "A", names: ["Pisano M"] },
+  { team: "Napoli", role: "A", names: ["Politano"] },
+  { team: "Juventus", role: "A", names: ["Pugno"] },
+  { team: "Bologna", role: "A", names: ["Raimondo"] },
+  { team: "Lecce", role: "A", names: ["Rodriguez P"] },
+  { team: "Cremonese", role: "A", names: ["Sanabria"] },
+  { team: "Udinese", role: "A", names: ["Sanchez"] },
+  { team: "Torino", role: "A", names: ["Savva"] },
+  { team: "Atalanta", role: "A", names: ["Scamacca"] },
+  { team: "Milan", role: "A", names: ["Scotti"] },
+  { team: "Torino", role: "A", names: ["Simeone"] },
+  { team: "Sassuolo", role: "A", names: ["Skjellerup"] },
+  { team: "Lecce", role: "A", names: ["Stulic"] },
+  { team: "Inter", role: "A", names: ["Taremi"] },
+  { team: "Inter", role: "A", names: ["Thuram"] },
+  { team: "Cremonese", role: "A", names: ["Tsadjout"] },
+  { team: "Atalanta", role: "A", names: ["Vavassori"] },
+  { team: "Genoa", role: "A", names: ["Venturino"] },
+  { team: "Cagliari", role: "A", names: ["Vinciguerra"] },
+  { team: "Genoa", role: "A", names: ["Vitinha"] },
+  { team: "Juventus", role: "A", names: ["Vlahovic"] },
+  { team: "Juventus", role: "A", names: ["Yildiz"] },
+  { team: "Torino", role: "A", names: ["Zapata D"] }
+];
+    const ALL_PLAYERS = RAW_PLAYERS.flatMap(({ team, role, names }) => names.map(name => ({ id: uid(team + "-" + role + "-" + name), team, name, role })));
+
+    const ALL_KEEPERS = ALL_PLAYERS.filter(p => p.role === "P");
+    const ALL_DEFENDERS = ALL_PLAYERS.filter(p => p.role === "D");
+    const ALL_MIDS = ALL_PLAYERS.filter(p => p.role === "C");
+    const ALL_FORWARDS = ALL_PLAYERS.filter(p => p.role === "A");
+
+    /* -------------------- Fantamedie & Prezzi/Suggerimenti -------------------- */
+    const FANTAMEDIA_GK = { "Alex Meret": 6.2, "Mile Svilar": 5.9, "Yann Sommer": 5.9, "Marco Carnesecchi": 5.9, "David De Gea": 5.54, "Michele Di Gregorio": 5.15, "Mike Maignan": 5.18, "Vanja Milinkovic-Savic": 5.57, "Wladimiro Falcone": 5.8, "Jean Butez": 5.18, "Christos Mandas": 5.22, "Nicola Leali": 5.19, "Stefano Turati": 5.33, "Elia Caprile": 5.32, "Adrian Šemper": 5.2 };
+    const PRICE_GK = { "Alex Meret":41, "Yann Sommer":40, "Michele Di Gregorio":39, "Mike Maignan":39, "Mile Svilar":37, "David De Gea":34, "Stefano Turati":16, "Adrian Šemper":15 };
+    const suggestGK = (name)=>{ const fm=FANTAMEDIA_GK[name]; if(fm==null)return undefined; const ratio=Math.max(0,Math.min(1,(fm-5.0)/(6.5-5.0))); return Math.round(ratio*60); };
+
+    const FANTAMEDIA_DEF = {
+      "Riccardo Calafiori": 6.7, "Federico Dimarco": 7.0, "Alessandro Bastoni": 6.5, "Benjamin Pavard": 6.4,
+      "Gleison Bremer": 6.4, "Danilo": 6.2, "Federico Gatti": 6.1, "Giovanni Di Lorenzo": 6.4,
+      "Gianluca Mancini": 6.2, "Nikola Milenković": 6.1, "Lucas Martínez Quarta": 6.3, "Cristiano Biraghi": 6.3,
+      "Alessandro Buongiorno": 6.4, "Radu Drăgușin": 6.3, "Johan Vásquez": 6.2, "Sead Kolašinac": 6.2,
+      "Giorgio Scalvini": 6.2, "Isak Hien": 6.0, "Davide Zappacosta": 6.2, "Hans Hateboer": 6.0,
+      "Martin Erlić": 6.1, "Josh Doig": 6.0, "Nehuén Pérez": 6.2, "Jaka Bijol": 6.1, "Raoul Bellanova": 6.3,
+      "Andrea Cambiaso": 6.5, "Leonardo Spinazzola": 6.2
+    };
+    function suggestDEF(name){
+      const fm = FANTAMEDIA_DEF[name];
+      if (fm == null) return undefined;
+      const ratio = Math.max(0, Math.min(1, (fm - 5.0) / (7.0 - 5.0)));
+      return Math.round(ratio * 40);
+    }
+    const PRICE_DEF = { };
+
+    /* Centrocampisti */
+    const FANTAMEDIA_MID = {
+      "Nicolò Barella": 7.2, "Hakan Çalhanoğlu": 7.6, "Henrikh Mkhitaryan": 7.1, "Davide Frattesi": 6.9, "Piotr Zieliński": 6.8,
+      "Teun Koopmeiners": 7.5, "Mario Pašalić": 6.9, "Ederson": 6.8, "Luis Alberto": 7.1, "Lorenzo Pellegrini": 7.0,
+      "Douglas Luiz": 6.9, "Adrien Rabiot": 6.7, "Manuel Locatelli": 6.6, "Ismaël Bennacer": 6.6, "Ruben Loftus-Cheek": 6.8,
+      "Stanislav Lobotka": 6.7, "Frank Anguissa": 6.7, "Jesper Lindstrøm": 6.6, "Lazar Samardžić": 6.9, "Houssem Aouar": 6.5,
+      "Bryan Cristante": 6.6, "Leandro Paredes": 6.5, "Tijjani Reijnders": 6.8, "Yunus Musah": 6.4, "Tommaso Baldanzi": 6.6,
+      "Sofyan Amrabat": 6.6, "Morten Frendrup": 6.7, "Ruslan Malinovskyi": 6.6, "Joan González": 6.6, "Ylber Ramadani": 6.5,
+      "Nahitan Nández": 6.6, "Gaetano Oristanio": 6.4, "Walace": 6.5, "Sandi Lovrić": 6.6, "Daichi Kamada": 6.7
+    };
+    const FANTAMEDIA_FW = { };
+
+    function suggestMID(name){
+      const fm = FANTAMEDIA_MID[name];
+      if (fm == null) return undefined;
+      const ratio = Math.max(0, Math.min(1, (fm - 5.0) / (7.8 - 5.0)));
+      return Math.round(ratio * 90);
+    }
+    function suggestFW(name){
+      const fm = FANTAMEDIA_FW[name];
+      if (fm == null) return undefined;
+      const ratio = Math.max(0, Math.min(1, (fm - 5.0) / (8.0 - 5.0)));
+      return Math.round(ratio * 140);
+    }
+
+    const PRICE_MID = { };
+    const PRICE_FW  = { };
+
+    /* -------------------- App -------------------- */
+    function App(){
+      const [formation, setFormation] = useState(() => {
+        const code = localStorage.getItem('formation_code');
+        return FORMATIONS.find(f=>f.code===code) || FORMATIONS[0];
+      });
+      useEffect(()=>{ try{ localStorage.setItem('formation_code', formation.code); }catch(e){} }, [formation]);
+
+      const [activeTab, setActiveTab] = useState(() => localStorage.getItem('active_tab') || "keepers");
+      useEffect(()=>{ try{ localStorage.setItem('active_tab', activeTab); }catch(e){} }, [activeTab]);
+
+      const [query, setQuery] = useState(() => localStorage.getItem('query') || "");
+      useEffect(()=>{ try{ localStorage.setItem('query', query); }catch(e){} }, [query]);
+
+      const [selKeeperIds, setSelKeeperIds] = useState(() => loadJSON('sel_gk_ids', []));
+      useEffect(()=> saveJSON('sel_gk_ids', selKeeperIds), [selKeeperIds]);
+      const [starterKeeperId, setStarterKeeperId] = useState(() => localStorage.getItem('starter_gk_id'));
+      useEffect(()=>{ try{ if(starterKeeperId){ localStorage.setItem('starter_gk_id', starterKeeperId); } else { localStorage.removeItem('starter_gk_id'); } }catch(e){} }, [starterKeeperId]);
+
+      const [selDefIds, setSelDefIds] = useState(() => loadJSON('sel_def_ids', []));
+      useEffect(()=> saveJSON('sel_def_ids', selDefIds), [selDefIds]);
+      const [starterDefIds, setStarterDefIds] = useState(() => loadJSON('starter_def_ids', []));
+      useEffect(()=> saveJSON('starter_def_ids', starterDefIds), [starterDefIds]);
+
+      const [selMidIds, setSelMidIds] = useState(() => loadJSON('sel_mid_ids', []));
+      useEffect(()=> saveJSON('sel_mid_ids', selMidIds), [selMidIds]);
+      const [starterMidIds, setStarterMidIds] = useState(() => loadJSON('starter_mid_ids', []));
+      useEffect(()=> saveJSON('starter_mid_ids', starterMidIds), [starterMidIds]);
+
+      const [selFwdIds, setSelFwdIds] = useState(() => loadJSON('sel_fwd_ids', []));
+      useEffect(()=> saveJSON('sel_fwd_ids', selFwdIds), [selFwdIds]);
+      const [starterFwdIds, setStarterFwdIds] = useState(() => loadJSON('starter_fwd_ids', []));
+      useEffect(()=> saveJSON('starter_fwd_ids', starterFwdIds), [starterFwdIds]);
+
+      const [manualById, setManualById] = useState(() => loadJSON('manual_by_id', {}));
+      useEffect(()=> saveJSON('manual_by_id', manualById), [manualById]);
+
+      // Preferiti
+      const [favoriteIds, setFavoriteIds] = useState(() => { try { return JSON.parse(localStorage.getItem('fav_ids')||'[]'); } catch(e) { return []; } });
+      useEffect(() => { try { localStorage.setItem('fav_ids', JSON.stringify(favoriteIds)); } catch(e){} }, [favoriteIds]);
+      function toggleFavorite(id){ setFavoriteIds(prev => prev.includes(id) ? prev.filter(x=>x!==id) : [...prev, id]); }
+
+
+            // === Etichette Preferiti + persistenza ===
+      const FAV_OPTIONS = ["Obbiettivo","Scommessa a 1","Titolare fisso","Low Cost"];
+      
+      // === Note per giocatore (persistenti in localStorage) ===
+      const [notesById, setNotesById] = useState(() => {
+        try { return JSON.parse(localStorage.getItem('notes_by_id') || '{}'); } catch(e){ return {}; }
+      });
+      useEffect(() => { try { localStorage.setItem('notes_by_id', JSON.stringify(notesById)); } catch(e){} }, [notesById]);
+      const getNote = (p) => notesById[p.id] || "";
+      const setNoteFor = (id, value) => setNotesById(prev => ({ ...prev, [id]: value }));
+    
+      const [favMeta, setFavMeta] = useState(() => {
+        try { return JSON.parse(localStorage.getItem('fav_meta') || '{}'); } catch(e){ return {}; }
+      });
+      useEffect(() => { try { localStorage.setItem('fav_meta', JSON.stringify(favMeta)); } catch(e){} }, [favMeta]);
+      function setFavLabel(id, label){
+        setFavMeta(prev => ({ ...prev, [id]: { ...(prev[id]||{}), label } }));
+      }
+      function getFavLabel(p){ return (favMeta[p.id]?.label || null); }
+      function favLabelToDotClass(lbl){
+        switch(lbl){
+          case "Obbiettivo": return "dot-red";
+          case "Scommessa a 1": return "dot-blue";
+          case "Titolare fisso": return "dot-green";
+          case "Low Cost": return "dot-gray";
+          default: return "";
+        }
+      }
+// === Team mapping (Nome -> Squadra) con persistenza ===
+      const [teamMap, setTeamMap] = useState(() => {
+        try { return JSON.parse(localStorage.getItem('team_map') || '{}'); } catch(e){ return {}; }
+      });
+      useEffect(() => { try { localStorage.setItem('team_map', JSON.stringify(teamMap)); } catch(e){} }, [teamMap]);
+
+      function getTeam(p){ return (teamMap[p.name] ?? p.team ?? "N/D"); }
+
+      // Modal di assegnazione squadre
+      const [teamsOpen, setTeamsOpen] = useState(false);
+      const [teamsText, setTeamsText] = useState("");
+      function applyTeamsText(){
+        // Formato atteso: una coppia per riga: Nome, Squadra
+        // Esempio: "Mike Maignan, Milan"
+        const lines = teamsText.split(/[\r\n]+/).map(s=>s.trim()).filter(Boolean);
+        const map = {...teamMap};
+        for (const line of lines){
+          const parts = line.split(",").map(s=>s.trim()).filter(Boolean);
+          if (parts.length >= 2){
+            const name = parts[0];
+            const team = parts.slice(1).join(", "); // nel caso la squadra abbia virgole
+            map[name] = team;
+          }
+        }
+        setTeamMap(map);
+        setTeamsOpen(false);
+        setTeamsText("");
+      }
+const MAX_DEF = 8;
+      const MAX_MID = 8;
+      const MAX_FWD = 6;
+
+      const GK_MAP = useMemo(()=>{ const m={}; ALL_KEEPERS.forEach(k=>m[k.id]=k); return m; },[]);
+      const DEF_MAP = useMemo(()=>{ const m={}; ALL_DEFENDERS.forEach(k=>m[k.id]=k); return m; },[]);
+      const MID_MAP = useMemo(()=>{ const m={}; ALL_MIDS.forEach(k=>m[k.id]=k); return m; },[]);
+      const FWD_MAP = useMemo(()=>{ const m={}; ALL_FORWARDS.forEach(k=>m[k.id]=k); return m; },[]);
+
+      const normQuery = normalize(query.trim());
+      const filteredKeepers = useMemo(()=> ALL_KEEPERS.filter(p => normalize(p.name).includes(normQuery) || normalize(p.team).includes(normQuery)), [query]);
+      const filteredDefs    = useMemo(()=> ALL_DEFENDERS.filter(p => normalize(p.name).includes(normQuery) || normalize(p.team).includes(normQuery)), [query]);
+      const filteredMids    = useMemo(()=> ALL_MIDS.filter(p => normalize(p.name).includes(normQuery) || normalize(p.team).includes(normQuery)), [query]);
+
+      // Attaccanti (solo lista)
+      const filteredFwds    = useMemo(()=> ALL_FORWARDS.filter(p => normalize(p.name).includes(normQuery) || normalize(p.team).includes(normQuery)), [query]);
+
+      /* Scelte attive */
+      const chosenKeepers = selKeeperIds.map(id => GK_MAP[id]).filter(Boolean);
+      const starterKeeper = starterKeeperId ? GK_MAP[starterKeeperId] : (chosenKeepers[0] || null);
+      const benchKeepers = chosenKeepers.filter(k => !starterKeeper || k.id !== starterKeeper.id);
+
+      const chosenDefs = [...starterDefIds, ...selDefIds.filter(id => !starterDefIds.includes(id))].map(id => DEF_MAP[id]).filter(Boolean);
+      const defsOnField = chosenDefs.slice(0, formation.defenders);
+      const defsOnBench = chosenDefs.slice(formation.defenders, formation.defenders + 3);
+
+      const chosenMids = [...starterMidIds, ...selMidIds.filter(id => !starterMidIds.includes(id))].map(id => MID_MAP[id]).filter(Boolean);
+      const midsOnField = chosenMids.slice(0, formation.midfielders);
+      const midsOnBench = chosenMids.slice(formation.midfielders, formation.midfielders + 3);
+
+      const chosenFwds = [...starterFwdIds, ...selFwdIds.filter(id => !starterFwdIds.includes(id))].map(id => FWD_MAP[id]).filter(Boolean);
+      const fwdsOnField = chosenFwds.slice(0, formation.forwards);
+      const fwdsOnBench = chosenFwds.slice(formation.forwards, formation.forwards + 3);
+
+      // Preferiti: mappo gli ID ai giocatori
+// === Filtro ruolo singolo per Preferiti (toolbar P/D/C/A in alto a destra) ===
+const [favRole, setFavRole] = useState(() => {
+  try { return localStorage.getItem('fav_role') || ''; } catch { return ''; }
+});
+useEffect(() => {
+  try { localStorage.setItem('fav_role', favRole); } catch {}
+}, [favRole]);
+      const favPlayers = useMemo(()=> favoriteIds.map(id => GK_MAP[id] || DEF_MAP[id] || MID_MAP[id] || FWD_MAP[id]).filter(Boolean), [favoriteIds]);
+
+const visibleFavPlayers = useMemo(()=>{
+  const priority = {"Obbiettivo":0,"Titolare fisso":1,"Low Cost":2,"Scommessa a 1":3};
+  return favPlayers
+    .filter(p => !favRole || p.role===favRole)
+    .slice()
+    .sort((a,b)=>{
+      const la = getFavLabel(a);
+      const lb = getFavLabel(b);
+      const pa = (la in priority) ? priority[la] : 999;
+      const pb = (lb in priority) ? priority[lb] : 999;
+      if (pa !== pb) return pa - pb;
+      const ia = favoriteIds.indexOf(a.id);
+      const ib = favoriteIds.indexOf(b.id);
+      if (ia !== -1 && ib !== -1 && ia !== ib) return ia - ib;
+      return (a.name || "").localeCompare(b.name || "");
+    });
+}, [favPlayers, favRole, favMeta, favoriteIds]);
+
+      /* Budget */
+      const spentKeepers = chosenKeepers.reduce((sum, p) => {
+        const manual = manualById[p.id];
+        return sum + (manual != null && manual !== "" ? Number(manual) : (PRICE_GK[p.name] ?? (suggestGK(p.name) ?? 0)));
+      }, 0);
+      const spentDefs = chosenDefs.reduce((sum, p) => {
+        const manual = manualById[p.id];
+        return sum + (manual != null && manual !== "" ? Number(manual) : (PRICE_DEF[p.name] ?? (suggestDEF(p.name) ?? 0)));
+      }, 0);
+      const spentMids = chosenMids.reduce((sum, p) => {
+        const manual = manualById[p.id];
+        return sum + (manual != null && manual !== "" ? Number(manual) : (PRICE_MID[p.name] ?? (suggestMID(p.name) ?? 0)));
+      }, 0);
+      
+
+const spentFwds = chosenFwds.reduce((sum, p) => {
+  const manual = manualById[p.id];
+  return sum + (manual != null && manual !== "" 
+    ? Number(manual) 
+    : (PRICE_FW[p.name] ?? (suggestFW(p.name) ?? 0)));
+}, 0);
+const spent = spentKeepers + spentDefs + spentMids + spentFwds;
+      const budget = 500;
+      const remaining = Math.max(0, budget - spent);
+
+      function setManualForId(id, value){ setManualById(prev => ({...prev, [id]: value})); }
+
+      /* Handlers */
+      function toggleKeeper(p){
+        setSelKeeperIds(prev=>{
+          if (prev.includes(p.id)) {
+            const next = prev.filter(x => x !== p.id);
+            if (starterKeeperId === p.id) setStarterKeeperId(next[0] ?? null);
+            const { [p.id]:_, ...rest } = manualById; setManualById(rest);
+            return next;
+          }
+          if (prev.length >= 3) return prev;
+          const next = [...prev, p.id];
+          if (!starterKeeperId) setStarterKeeperId(p.id);
+          return next;
+        });
+      }
+      function setStarterKeeper(id){ setStarterKeeperId(prev => selKeeperIds.includes(id) ? id : prev); }
+      function setStarterDef(id){
+        setStarterDefIds(prev => {
+          if (!selDefIds.includes(id)) return prev;
+          let next = prev.filter(x => x !== id);
+          next = [id, ...next];
+          if (next.length > formation.defenders) next = next.slice(0, formation.defenders);
+          return next;
+        });
+      }
+      function setStarterMid(id){
+        setStarterMidIds(prev => {
+          if (!selMidIds.includes(id)) return prev;
+          let next = prev.filter(x => x !== id);
+          next = [id, ...next];
+          if (next.length > formation.midfielders) next = next.slice(0, formation.midfielders);
+          return next;
+        });
+      }
+
+      function setStarterFwd(id){ setStarterFwdIds(prev => {
+        // toggle: if already starter, move it to front; otherwise add to front
+        let next = prev.filter(x => x !== id);
+        next = [id, ...next];
+        // cap to formation.forwards starters
+        if (next.length > formation.forwards) next = next.slice(0, formation.forwards);
+        // ensure id is in selection
+        if (!selFwdIds.includes(id)) return prev;
+        return next;
+      }); }
+
+      function toggleDef(p){
+        setSelDefIds(prev=>{
+          if (prev.includes(p.id)) {
+            const next = prev.filter(x => x !== p.id);
+            setStarterDefIds(s => s.filter(x => x !== p.id));
+            const { [p.id]:_, ...rest } = manualById; setManualById(rest);
+            return next;
+          }
+          if (prev.length >= MAX_DEF) return prev;
+          return [...prev, p.id];
+        });
+      }
+
+      function toggleMid(p){
+        setSelMidIds(prev=>{
+          if (prev.includes(p.id)) {
+            const next = prev.filter(x => x !== p.id);
+            setStarterMidIds(s => s.filter(x => x !== p.id));
+            const { [p.id]:_, ...rest } = manualById; setManualById(rest);
+            return next;
+          }
+          if (prev.length >= MAX_MID) return prev;
+          return [...prev, p.id];
+        });
+      }
+
+      function toggleFwd(p){
+        setSelFwdIds(prev=>{
+          if (prev.includes(p.id)) {
+            const next = prev.filter(x => x !== p.id);
+            // prune from starters as well
+            setStarterFwdIds(s => s.filter(x => x !== p.id));
+            const { [p.id]:_, ...rest } = manualById; setManualById(rest);
+            return next;
+          }
+          if (prev.length >= MAX_FWD) return prev;
+          return [...prev, p.id];
+        });
+      }
+
+      /* UI */
+      return (
+        <div className="container">
+          <header className="between" style={{marginBottom:16}}>
+            <div>
+              <h1>Selettore Formazioni di Imash </h1>
+              <div className="muted">Scegli formazione e seleziona Portieri, Difensori e Centrocampisti (squadre già assegnate). Budget: 500 crediti.</div>
+            </div>
+            <div className="select">
+              <select value={formation.code} onChange={e => setFormation(FORMATIONS.find(f=>f.code===e.target.value))}>
+                {FORMATIONS.map(f => <option key={f.code} value={f.code}>{f.code}</option>)}
+              </select>
+              <span className="chev">▾</span>
+            </div>
+          </header>
+
+          <div className="row">
+            {/* Sinistra: Campo + Panchina */}
+            <div className="card">
+              <div className="field">
+                <div className="line"></div><div className="circle"></div><div className="dot"></div>
+                <div className="area-top"></div><div className="area-bot"></div>
+
+                {/* ATTACCO: attaccanti in campo */}
+                {getXPositions(formation.forwards).map((x,i)=>{
+                  const f = fwdsOnField[i];
+                  return (
+                    <div key={"F"+i} className={"player " + (f ? "starter" : "")} style={{left:x+"%", top:20+"%"}}>
+                      <div className="ball">{f ? initials(f.name) : "A"+(i+1)}</div>
+                      <div className="label">{f ? f.name : "Attaccante"}</div>
+                    </div>
+                  );
+                })}
+{/* CENTROCAMPISTI in campo */}
+                {getXPositions(formation.midfielders).map((x,i)=>{
+                  const c = midsOnField[i];
+                  const y = formation.midfielders>=5?40:45;
+                  return (
+                    <div key={"M"+i} className="player" style={{left:x+"%", top:y+"%"}}>
+                      <div className="ball">{c ? initials(c.name) : "C"+(i+1)}</div>
+                      <div className="label">{c ? c.name : "Centrocampista"}</div>
+                    </div>
+                  );
+                })}
+
+                {/* DIFENSORI in campo */}
+                {getXPositions(formation.defenders).map((x,i)=>{
+                  const d = defsOnField[i];
+                  const y = formation.defenders>=5?68:65;
+                  return (
+                    <div key={"D"+i} className="player" style={{left:x+"%", top:y+"%"}}>
+                      <div className="ball">{d ? initials(d.name) : "D"+(i+1)}</div>
+                      <div className="label">{d ? d.name : "Difensore"}</div>
+                    </div>
+                  );
+                })}
+
+                {/* PORTIERE titolare */}
+                <div className="player" style={{left:"50%", top:"87%"}}>
+                  <div className="ball">{starterKeeper ? initials(starterKeeper.name) : "P"}</div>
+                  <div className="label">{starterKeeper ? starterKeeper.name : "Portiere"}</div>
+                </div>
+              </div>
+
+              {/* PANCHINA sotto il campo */}
+              <div className="card bench-section" style={{ marginTop:12 }}>
+                <div className="between" style={{ marginBottom:8 }}>
+                  <strong>Panchina</strong>
+                  <span className="muted">{(benchKeepers.length + defsOnBench.length + midsOnBench.length + fwdsOnBench.length)} giocatori</span>
+                </div>
+                <div className="benchgrid">
+                  {benchKeepers.map(b => (
+                    <div key={b.id} className="benchitem">
+                      <div style={{ fontWeight:700, whiteSpace:"nowrap", overflow:"hidden", textOverflow:"ellipsis" }}>{b.name}</div>
+                      <div className="bench-meta">{getTeam(b)} • P</div>
+                    </div>
+                  ))}
+                  {defsOnBench.map(b => (
+                    <div key={b.id} className="benchitem">
+                      <div style={{ fontWeight:700, whiteSpace:"nowrap", overflow:"hidden", textOverflow:"ellipsis" }}>{b.name}</div>
+                      <div className="bench-meta">{getTeam(b)} • D — FM {FANTAMEDIA_DEF[b.name] ?? "N/D"} • Cons {(suggestDEF(b.name) ?? "N/D")} cr</div>
+                    </div>
+                  ))}
+                  {midsOnBench.map(b => (
+                    <div key={b.id} className="benchitem">
+                      <div style={{ fontWeight:700, whiteSpace:"nowrap", overflow:"hidden", textOverflow:"ellipsis" }}>{b.name}</div>
+                      <div className="bench-meta">{getTeam(b)} • C — FM {FANTAMEDIA_MID[b.name] ?? "N/D"} • Cons {(suggestMID(b.name) ?? "N/D")} cr</div>
+                    </div>
+                  ))}
+
+                  {fwdsOnBench.map(b => (
+                    <div key={b.id} className="benchitem">
+                      <div style={{ fontWeight:700, whiteSpace:"nowrap", overflow:"hidden", textOverflow:"ellipsis" }}>{b.name}</div>
+                      <div className="bench-meta">{getTeam(b)} • A — FM {FANTAMEDIA_FW[b.name] ?? "N/D"} • Cons {(suggestFW(b.name) ?? "N/D")} cr</div>
+                    </div>
+                  ))}
+                  {(benchKeepers.length + defsOnBench.length + midsOnBench.length + fwdsOnBench.length === 0) && (
+                    <div className="muted" style={{ gridColumn:"1 / -1" }}>Nessun panchinaro</div>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* Destra: Selezioni & Budget */}
+            <div className="card">
+              <div className="tabs" style={{ marginBottom: 10 }}>
+                <span className={"tab " + (activeTab === "keepers" ? "active" : "")} onClick={() => setActiveTab("keepers")}>Portieri</span>
+                <span className={"tab " + (activeTab === "defenders" ? "active" : "")} onClick={() => setActiveTab("defenders")}>Difensori</span>
+                <span className={"tab " + (activeTab === "mids" ? "active" : "")} onClick={() => setActiveTab("mids")}>Centrocampisti</span>
+                <span className={"tab " + (activeTab === "forwards" ? "active" : "")} onClick={() => setActiveTab("forwards")}>Attaccanti</span>
+              </div>
+
+              <div className="searchbar" style={{ marginBottom:8 }}>
+                <input type="text" placeholder="Cerca per nome o squadra..." value={query} onChange={e=>setQuery(e.target.value)} />
+              </div>
+
+              {/* PORTIERI */}
+              {activeTab === "keepers" && (
+                <div style={{maxHeight: 250, overflowY: 'auto'}}>
+                  <div className="between" style={{ marginBottom:8 }}>
+                    <strong>Seleziona 3 portieri</strong>
+                    <span className="muted">{selKeeperIds.length}/3</span>
+                  </div>
+                  <div style={{ display:"flex", flexDirection:"column", gap:8 }}>
+                    {filteredKeepers.map(k => {
+                      const checked = selKeeperIds.includes(k.id);
+                      return (
+                        <div key={k.id} className="between row-item" style={{ gap:8 }}>
+                          <button className={"btn " + (checked ? "active" : "")} style={{ flex:1 }} onClick={()=>toggleKeeper(k)}>
+                            {getTeam(k)} — {k.name}
+                          </button>
+                        <div className="row-meta">FM {FANTAMEDIA_GK[k.name] ?? "N/D"} • Cons {suggestGK(k.name) ?? "N/D"} cr</div></div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* DIFENSORI */}
+              {activeTab === "defenders" && (
+                <div style={{maxHeight: 250, overflowY: 'auto'}}>
+                  <div className="between" style={{ marginBottom:8 }}>
+                    <strong>Seleziona difensori (max 8)</strong>
+                    <span className="muted">{selDefIds.length}/8</span>
+                  </div>
+                  <div style={{ display:"flex", flexDirection:"column", gap:8 }}>
+                    {filteredDefs.map(d => {
+                      const checked = selDefIds.includes(d.id);
+                      const fm = FANTAMEDIA_DEF[d.name];
+                      const cons = suggestDEF(d.name);
+                      return (
+                        <div key={d.id} className="between row-item" style={{ gap:8 }}>
+                          <button className={"btn " + (checked ? "active" : "")} style={{ flex:1 }} onClick={()=>toggleDef(d)}>
+                            {getTeam(d)} — {d.name}
+                          </button>
+                          <div className="row-meta">FM {fm ?? "N/D"} • Cons {cons ?? "N/D"} cr</div>
+                          {checked && (
+                            <input type="number" min="0" step="1" placeholder={(cons ?? 0) + " cr"}
+                                   value={(manualById[d.id] ?? "")}
+                                   onChange={e=> setManualForId(d.id, e.target.value)}
+                                   title="Crediti spesi" style={{width:80}} />
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* CENTROCAMPISTI */}
+              {activeTab === "mids" && (
+                <div style={{maxHeight: 250, overflowY: 'auto'}}>
+                  <div className="between" style={{ marginBottom:8 }}>
+                    <strong>Seleziona centrocampisti (max 8)</strong>
+                    <span className="muted">{selMidIds.length}/8</span>
+                  </div>
+                  <div style={{ display:"flex", flexDirection:"column", gap:8 }}>
+                    {filteredMids.map(c => {
+                      const checked = selMidIds.includes(c.id);
+                      const fm = FANTAMEDIA_MID[c.name];
+                      const cons = suggestMID(c.name);
+                      return (
+                        <div key={c.id} className="between row-item" style={{ gap:8 }}>
+                          <button className={"btn " + (checked ? "active" : "")} style={{ flex:1 }} onClick={()=>toggleMid(c)}>
+                            {getTeam(c)} — {c.name}
+                          </button>
+                          <div className="row-meta">FM {fm ?? "N/D"} • Cons {cons ?? "N/D"} cr</div>
+                          {checked && (
+                            <input type="number" min="0" step="1" placeholder={(cons ?? 0) + " cr"}
+                                   value={(manualById[c.id] ?? "")}
+                                   onChange={e=> setManualForId(c.id, e.target.value)}
+                                   title="Crediti spesi" style={{width:80}} />
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* ATTACCANTI */}
+              {activeTab === "forwards" && (
+                <div style={{maxHeight: 250, overflowY: 'auto'}}>
+                  <div className="between" style={{ marginBottom:8 }}>
+                    <strong>Seleziona attaccanti (max {MAX_FWD})</strong>
+                    <span className="muted">{selFwdIds.length}/{MAX_FWD}</span>
+                  </div>
+                  <div style={{ display:"flex", flexDirection:"column", gap:8 }}>
+                    {filteredFwds.map(f => {
+                      const checked = selFwdIds.includes(f.id);
+                      const fm = FANTAMEDIA_FW[f.name];
+                      const cons = suggestFW(f.name);
+                      return (
+                        <div key={f.id} className="between row-item" style={{ gap:8 }}>
+                          <button className={"btn " + (checked ? "active" : "")} style={{ flex:1 }} onClick={()=>toggleFwd(f)}>
+                            {getTeam(f)} — {f.name}
+                          </button>
+                          <div className="row-meta">FM {fm ?? "N/D"} • Cons {cons ?? "N/D"} cr</div>
+                          {checked && (
+                            <input type="number" min="0" step="1" placeholder={(cons ?? 0) + " cr"}
+                                   value={(manualById[f.id] ?? "")}
+                                   onChange={e=> setManualForId(f.id, e.target.value)}
+                                   title="Crediti spesi" style={{width:80}} />
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              <hr style={{ border: "none", borderTop: "1px solid var(--ring)", margin: "12px 0" }} />
+
+              {activeTab === "forwards" && (
+                <div className="stack">
+                  <div className="between" style={{marginBottom: 8}}>
+                    <strong>La tua rosa di attaccanti ({selFwdIds.length}/{MAX_FWD})</strong>
+                  </div>
+                  {selFwdIds.length === 0 ? <div className="muted" style={{textAlign:"center"}}>Nessun attaccante selezionato.</div> : (
+                    <div className="selected-list">
+                      {chosenFwds.map(f => {
+                        const base = PRICE_FW[f.name] ?? suggestFW(f.name);
+                        const manual = (manualById[f.id] ?? "");
+                        return (
+                          <div key={f.id} className="player-chip">
+                            <div>
+                              <div style={{fontWeight:600}}>{f.name} <span className="muted">({getTeam(f)})</span></div>
+                              <div className="muted">FM {FANTAMEDIA_FW[f.name] ?? "N/D"} • Cons {base ?? "N/D"} cr</div>
+                            </div>
+                            <div style={{display:"flex", alignItems:"center", gap: "8px"}}>
+                              <input type="number" min="0" step="1" placeholder={(base ?? 0) + " cr"}
+                                     value={manual}
+                                     onChange={e => setManualForId(f.id, e.target.value)}
+                                     title="Crediti spesi" style={{width:80}} />
+                              <button className="btn" onClick={() => toggleFwd(f)}>x</button>
+                              <button className="btn" onClick={() => setStarterFwd(f.id)} title="Rendi titolare">T</button>
+                              <button className="btn" onClick={() => toggleFavorite(f.id)} title="Preferito">{favoriteIds.includes(f.id) ? "★" : "☆"}</button>
+                              {favoriteIds.includes(f.id) && (
+                                <select className="btn" value={getFavLabel(f) || ""} onChange={e=>setFavLabel(f.id, e.target.value)}>
+                                  <option value="">— categoria —</option>
+                                  {FAV_OPTIONS.map(opt => <option key={opt} value={opt}>{opt}</option>)}
+                                </select>
+                              )}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              )}
+
+
+              {/* Rose selezionate con input crediti */}
+              {activeTab === "keepers" && (
+                <div className="stack">
+                  <div className="between" style={{marginBottom: 8}}>
+                    <strong>La tua rosa di attaccanti ({selFwdIds.length}/{MAX_FWD})</strong>
+                  </div>
+                  {selFwdIds.length === 0 ? <div className="muted" style={{textAlign:"center"}}>Nessun attaccante selezionato.</div> : (
+                    <div className="selected-list">
+                      {chosenFwds.map(f => {
+                        const base = PRICE_FW[f.name] ?? suggestFW(f.name);
+                        const manual = (manualById[f.id] ?? "");
+                        return (
+                          <div key={f.id} className="player-chip">
+                            <div>
+                              <div style={{fontWeight:600}}>{f.name} <span className="muted">({getTeam(f)})</span></div>
+                              <div className="muted">FM {FANTAMEDIA_FW[f.name] ?? "N/D"} • Cons {base ?? "N/D"} cr</div>
+                            </div>
+                            <div style={{display:"flex", alignItems:"center", gap: "8px"}}>
+                              <input type="number" min="0" step="1" placeholder={(base ?? 0) + " cr"}
+                                     value={manual}
+                                     onChange={e => setManualForId(f.id, e.target.value)}
+                                     title="Crediti spesi" style={{width:80}} />
+                              <button className="btn" onClick={() => toggleFwd(f)}>x</button>
+                              <button className="btn" onClick={() => setStarterFwd(f.id)} title="Rendi titolare">T</button>
+                              <button className="btn" onClick={() => toggleFavorite(f.id)} title="Preferito">{favoriteIds.includes(f.id) ? "★" : "☆"}</button>
+                              {favoriteIds.includes(f.id) && (
+                                <select className="btn" value={getFavLabel(f) || ""} onChange={e=>setFavLabel(f.id, e.target.value)}>
+                                  <option value="">— categoria —</option>
+                                  {FAV_OPTIONS.map(opt => <option key={opt} value={opt}>{opt}</option>)}
+                                </select>
+                              )}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              )}
+
+
+              {/* Rose selezionate con input crediti */}
+              {activeTab === "keepers" && (
+                <div className="stack">
+                  <div className="between" style={{marginBottom: 8}}>
+                    <strong>La tua rosa di portieri ({chosenKeepers.length}/3)</strong>
+                  </div>
+                  {chosenKeepers.length === 0 ? <div className="muted" style={{textAlign:"center"}}>Nessun portiere selezionato.</div> : (
+                    <div className="selected-list">
+                      {chosenKeepers.map(k => {
+                        const base = PRICE_GK[k.name] ?? suggestGK(k.name);
+                        const manual = (manualById[k.id] ?? "");
+                        return (
+                          <div key={k.id} className={"player-chip " + (starterKeeperId === k.id ? "active" : "")}>
+                            <div>
+                              <div style={{fontWeight:600}}>{k.name} <span className="muted">({getTeam(k)})</span></div>
+                              <div className="muted">FM {FANTAMEDIA_GK[k.name] ?? "N/D"} • Cons {base ?? "N/D"} cr</div>
+                            </div>
+                            <div style={{display:"flex", alignItems:"center", gap: "8px"}}>
+                              <input type="number" min="0" step="1" placeholder={(base ?? 0) + "cr"} value={manual} onChange={e => setManualForId(k.id, e.target.value)} title="Crediti spesi" style={{width:80}} />
+                              <button className="btn" onClick={() => toggleKeeper(k)}>x</button>
+                              <button className={"btn " + (starterKeeperId === k.id ? "active" : "")} onClick={() => setStarterKeeper(k.id)} title="Rendi titolare">T</button>
+                              <button className="btn" onClick={() => toggleFavorite(k.id)} title="Preferito">{favoriteIds.includes(k.id) ? "★" : "☆"}</button>
+                              {favoriteIds.includes(k.id) && (
+                                <select className="btn" value={getFavLabel(k) || ""} onChange={e=>setFavLabel(k.id, e.target.value)}>
+                                  <option value="">— categoria —</option>
+                                  {FAV_OPTIONS.map(opt => <option key={opt} value={opt}>{opt}</option>)}
+                                </select>
+                              )}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {activeTab === "defenders" && (
+                <div className="stack">
+                  <div className="between" style={{marginBottom: 8}}>
+                    <strong>La tua rosa di difensori ({selDefIds.length}/8)</strong>
+                  </div>
+                  {selDefIds.length === 0 ? <div className="muted" style={{textAlign:"center"}}>Nessun difensore selezionato.</div> : (
+                    <div className="selected-list">
+                      {chosenDefs.map(d => {
+                        const base = PRICE_DEF[d.name] ?? suggestDEF(d.name);
+                        const manual = (manualById[d.id] ?? "");
+                        return (
+                          <div key={d.id} className="player-chip">
+                            <div>
+                              <div style={{fontWeight:600}}>{d.name} <span className="muted">({getTeam(d)})</span></div>
+                              <div className="muted">FM {FANTAMEDIA_DEF[d.name] ?? "N/D"} • Cons {base ?? "N/D"} cr</div>
+                            </div>
+                            <div style={{display:"flex", alignItems:"center", gap: "8px"}}>
+                              <input type="number" min="0" step="1" placeholder={(base ?? 0) + "cr"} value={manual} onChange={e => setManualForId(d.id, e.target.value)} title="Crediti spesi" style={{width:80}} />
+                              <button className="btn" onClick={() => toggleDef(d)}>x</button>
+                              <button className={"btn " + (starterDefIds.includes(d.id) ? "active" : "")} onClick={() => setStarterDef(d.id)} title="Rendi titolare">T</button>
+<button className="btn" onClick={() => toggleFavorite(d.id)} title="Preferito">{favoriteIds.includes(d.id) ? "★" : "☆"}</button>
+                              {favoriteIds.includes(d.id) && (
+                                <select className="btn" value={getFavLabel(d) || ""} onChange={e=>setFavLabel(d.id, e.target.value)}>
+                                  <option value="">— categoria —</option>
+                                  {FAV_OPTIONS.map(opt => <option key={opt} value={opt}>{opt}</option>)}
+                                </select>
+                              )}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {activeTab === "mids" && (
+                <div className="stack">
+                  <div className="between" style={{marginBottom: 8}}>
+                    <strong>La tua rosa di centrocampisti ({selMidIds.length}/8)</strong>
+                  </div>
+                  {selMidIds.length === 0 ? <div className="muted" style={{textAlign:"center"}}>Nessun centrocampista selezionato.</div> : (
+                    <div className="selected-list">
+                      {chosenMids.map(c => {
+                        const base = PRICE_MID[c.name] ?? suggestMID(c.name);
+                        const manual = (manualById[c.id] ?? "");
+                        return (
+                          <div key={c.id} className="player-chip">
+                            <div>
+                              <div style={{fontWeight:600}}>{c.name} <span className="muted">({getTeam(c)})</span></div>
+                              <div className="muted">FM {FANTAMEDIA_MID[c.name] ?? "N/D"} • Cons {base ?? "N/D"} cr</div>
+                            </div>
+                            <div style={{display:"flex", alignItems:"center", gap: "8px"}}>
+                              <input type="number" min="0" step="1" placeholder={(base ?? 0) + "cr"}
+                                     value={manual}
+                                     onChange={e => setManualForId(c.id, e.target.value)}
+                                     title="Crediti spesi" style={{width:80}} />
+                              <button className="btn" onClick={() => toggleMid(c)}>x</button>
+                              <button className={"btn " + (starterMidIds.includes(c.id) ? "active" : "")} onClick={() => setStarterMid(c.id)} title="Rendi titolare">T</button>
+<button className="btn" onClick={() => toggleFavorite(c.id)} title="Preferito">{favoriteIds.includes(c.id) ? "★" : "☆"}</button>
+                              {favoriteIds.includes(c.id) && (
+                                <select className="btn" value={getFavLabel(c) || ""} onChange={e=>setFavLabel(c.id, e.target.value)}>
+                                  <option value="">— categoria —</option>
+                                  {FAV_OPTIONS.map(opt => <option key={opt} value={opt}>{opt}</option>)}
+                                </select>
+                              )}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Budget */}
+              <div className="card" style={{ marginTop:10 }}>
+                <div className="between"><span>Budget iniziale</span><strong>500 cr</strong></div>
+                <div className="between budget-row"><span>Speso Portieri</span><strong>{spentKeepers} cr</strong></div>
+                <div className="between budget-row"><span>Speso Difensori</span><strong>{spentDefs} cr</strong></div>
+                <div className="between budget-row"><span>Speso Centrocampisti</span><strong>{spentMids} cr</strong></div>
+                                <div className="between budget-row"><span>Speso Attaccanti</span><strong>{spentFwds} cr</strong></div>
+<div className="between budget-row"><span>Speso Totale</span><strong>{spent} cr</strong></div>
+                <div className="between budget-row"><span>Rimanenti</span><strong>{remaining} cr</strong></div>
+              </div>
+            </div>
+          </div>
+          {/* Preferiti (lista in fondo) */}
+          <div className="card" style={{ marginTop: 16 }}>
+            <div className="between" style={{ marginBottom:8 }}>
+              <strong>Preferiti</strong>
+              <div style={{display:"flex", alignItems:"center", gap:8}}>
+  <div style={{display:"flex", gap:6}}>
+    {["P","D","C","A"].map(r => (
+      <button
+        key={r}
+        className={`btn ${favRole===r ? "active" : ""}`}
+        onClick={() => setFavRole(favRole===r ? "" : r)}
+        title={r==="P" ? "Portieri" : r==="D" ? "Difensori" : r==="C" ? "Centrocampisti" : "Attaccanti"}
+        style={{minWidth:36, padding:"6px 10px"}}
+      >
+        {r}
+      </button>
+    ))}
+  </div>
+  <span className="muted">{visibleFavPlayers.length} giocatori</span>
+</div>
+            </div>
+            {visibleFavPlayers.length === 0 ? (
+              <div className="muted">Non hai ancora segnato preferiti. Usa il pulsante ☆/★ accanto ai giocatori.</div>
+            ) : (
+              <div className="benchgrid">
+                {visibleFavPlayers.map(p => (
+                  <div key={p.id} className="benchitem">
+                    <div style={{ fontWeight:700, whiteSpace:"nowrap", overflow:"hidden", textOverflow:"ellipsis" }}>{p.name}</div>
+                    <div className="bench-meta">{p.team} • {p.role}</div>
+                    { (getFavLabel(p)) && (
+                      <div className="bench-meta">
+                        <span className={"dot-tag " + favLabelToDotClass(getFavLabel(p))}></span>
+                        &nbsp;{getFavLabel(p)}
+                      </div>
+                    )}
+                    <div style={{ marginTop:6 }}>
+                      <input
+                        type="text"
+                        placeholder="Note..."
+                        value={getNote(p)}
+                        onChange={(e)=> setNoteFor(p.id, e.target.value)}
+                        style={{ width:"100%", padding:"6px 8px", border:"1px solid var(--ring)", borderRadius:"8px" }}
+                      />
+                      {getNote(p) && (
+                        <div className="bench-meta" style={{marginTop:4}}>📌 {getNote(p)}</div>
+                      )}
+                    </div>
+    
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+        
+        {teamsOpen && (
+          <div style={{position:"fixed", inset:0, background:"rgba(0,0,0,.4)", display:"grid", placeItems:"center", zIndex:60}}>
+            <div className="card" style={{width:"min(900px, 95vw)"}}>
+              <div className="between" style={{marginBottom:8}}>
+                <strong>Assegna squadre</strong>
+                <button className="btn" onClick={()=>setTeamsOpen(false)}>Chiudi</button>
+              </div>
+              <div className="muted" style={{marginBottom:8}}>
+                Incolla una riga per giocatore nel formato <strong>"Nome, Squadra"</strong>.<br/>
+                Esempi: "Mike Maignan, Milan" • "Yann Sommer, Inter" • "Marco Carnesecchi, Atalanta".
+              </div>
+              <textarea value={teamsText} onChange={e=>setTeamsText(e.target.value)}
+                        placeholder="Esempio:\nMike Maignan, Milan\nYann Sommer, Inter\nMarco Carnesecchi, Atalanta"
+                        style={{width:"100%", height:240, border:"1px solid var(--ring)", borderRadius:10, padding:8}} />
+              <div className="between" style={{marginTop:8}}>
+                <div className="muted">Suggerimento: puoi incollare anche 200+ righe in una volta sola.</div>
+                <div style={{display:"flex", gap:8}}>
+                  <button className="btn" onClick={applyTeamsText}>Applica</button>
+                  <button className="btn" onClick={()=>{ setTeamMap({}); }}>Svuota tutte</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+      </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  
+    window.resetAllData = function(){
+      if(!confirm("Sei sicuro di voler resettare tutta la squadra?")) return;
+      try{
+        localStorage.clear();
+      }catch(e){}
+      location.reload();
+    };
+
+</script>
+
+    <button onclick="window.resetAllData()" style="position:fixed;bottom:20px;right:20px;z-index:9999;
+      background:#b00;color:white;padding:10px 16px;border:none;border-radius:50%;cursor:pointer;
+      box-shadow:0 2px 6px rgba(0,0,0,0.3);" title="Reset Squadra">
+      ⟳
+    </button>
+
+</body>
+</html>
